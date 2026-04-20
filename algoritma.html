@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <pre>
+        ALGORITMA SISTEM PESANAN (STACK & QUEUE)
+Inisialisasi
+•	Buat:
+o	queue_vip → antrian pelanggan VIP (FIFO)
+o	queue_normal → antrian pelanggan biasa (FIFO)
+o	stack_undo → penyimpanan riwayat pesanan (LIFO)
+________________________________________
+1. Pelanggan Datang
+1.	Input data pelanggan:
+o	Nama
+o	Jenis (VIP / Biasa)
+o	Pesanan
+2.	Proses:
+o	Jika pelanggan VIP:
+	Masukkan ke queue_vip (enqueue)
+o	Jika pelanggan biasa:
+	Masukkan ke queue_normal (enqueue)
+3.	Simpan data pesanan ke:
+o	stack_undo (push)
+ Tujuan:
+•	Queue untuk antrian layanan
+•	Stack untuk riwayat (undo/pembatalan terakhir)
+________________________________________
+2. Pembatalan Pesanan (UNDO - Stack)
+1.	Jika ada pembatalan:
+o	Ambil data terakhir dari stack_undo (pop)
+2.	Identifikasi jenis pelanggan:
+o	Jika VIP → hapus dari queue_vip
+o	Jika biasa → hapus dari queue_normal
+ Catatan:
+•	Stack bekerja LIFO (Last In First Out)
+→ Pesanan terakhir yang masuk = pertama dibatalkan
+________________________________________
+3. Proses Dapur (Queue)
+1.	Cek antrian:
+o	Jika queue_vip tidak kosong:
+	Ambil dari queue_vip (dequeue)
+o	Jika kosong:
+	Ambil dari queue_normal (dequeue)
+2.	Proses:
+o	Dapur hanya mengerjakan 1 pesanan setiap waktu
+ Catatan:
+•	Queue bekerja FIFO (First In First Out)
+→ Pesanan yang datang dulu = diproses dulu
+________________________________________
+4. Pengantaran Pesanan
+•	Pesanan yang sudah selesai:
+o	Diberikan ke pelanggan sesuai urutan proses
+•	Tidak perlu stack/queue tambahan (langsung output)
+________________________________________
+5. Perulangan Sistem
+•	Sistem akan terus berjalan selama:
+o	Masih ada pelanggan di queue_vip atau queue_normal
+_________________________________________
+CONTOH SEDERHANA
+Misalnya:
+•	A (VIP)
+•	B (Biasa)
+•	C (VIP)
+Maka:
+•	queue_vip = A, C
+•	queue_normal = B
+•	stack_undo = A → B → C
+Jika C batal:
+•	Pop dari stack → C
+•	Hapus dari queue_vip
+________________________________________
+KESIMPULAN
+•	Queue digunakan untuk mengatur urutan layanan (FIFO)
+•	Stack digunakan untuk membatalkan pesanan terakhir (LIFO)
+•	Sistem ini realistis seperti:
+o	Restoran / kasir / layanan pelanggan
+ 
+
+    </pre>
+    
+</body>
+</html>
